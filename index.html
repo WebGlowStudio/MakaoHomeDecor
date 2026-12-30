@@ -237,6 +237,28 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .footer-bottom{margin-top:40px;padding-top:22px;border-top:1px solid rgba(243,238,230,.16);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px}
 .demo-note{color:#E2B08E;font-weight:600;letter-spacing:.04em}
 
+
+/* Rolo pull cord */
+.window-unit{position:relative;z-index:2;width:min(420px,100%);margin-bottom:64px;transition:width .35s ease}
+.window-unit .window{width:100%;margin-bottom:0}
+.rolo-roll{display:none;position:absolute;left:15%;right:15%;top:5.5%;height:calc(13px + var(--roll,0) * 9px);z-index:8;border-radius:999px;background:linear-gradient(180deg,#FBF7F0 0%,var(--fabric) 38%,var(--fabric-deep) 100%);box-shadow:0 3px 5px rgba(34,49,46,.22), inset 0 1px 0 rgba(255,255,255,.65);pointer-events:none;transition:height .2s}
+.rolo-roll::before,.rolo-roll::after{content:"";position:absolute;top:-3px;bottom:-3px;width:7px;border-radius:3px;background:linear-gradient(180deg,#E9E1D4,#CFC3B1);box-shadow:0 1px 2px rgba(34,49,46,.25)}
+.rolo-roll::before{left:-3px}
+.rolo-roll::after{right:-3px}
+.stage[data-type="rolo"] .rolo-roll{display:block}
+.stage[data-type="rolo"] .rail{opacity:0}
+.pull-cord{display:none;position:absolute;left:100%;top:16%;width:46px;height:70%;margin-left:4px;z-index:9;--open:.45}
+.stage[data-type="rolo"] .pull-cord{display:block}
+.stage[data-type="rolo"] .plant{right:auto;left:2.5%}
+.pull-clutch{position:absolute;left:50%;top:-12px;width:18px;height:16px;margin-left:-9px;border-radius:4px 4px 7px 7px;background:linear-gradient(180deg,#F4EEE4,#D5C8B5);box-shadow:0 1px 2px rgba(34,49,46,.28), inset 0 0 0 1px rgba(34,49,46,.08)}
+.pull-chain{position:absolute;left:50%;top:0;width:16px;margin-left:-8px;height:calc((1 - var(--open)) * (100% - 54px) + 14px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' viewBox='0 0 16 12'%3E%3Cpath d='M4 0v12M12 6v12' stroke='%23B7A68C' stroke-width='.8'/%3E%3Ccircle cx='4' cy='3.2' r='2.5' fill='%23FBF7EF' stroke='%23A08C70' stroke-width='.9'/%3E%3Ccircle cx='12' cy='9.2' r='2.5' fill='%23FBF7EF' stroke='%23A08C70' stroke-width='.9'/%3E%3Ccircle cx='3.3' cy='2.5' r='.7' fill='%23fff'/%3E%3C/svg%3E");background-size:16px 12px;background-position:0 var(--bead,0px);background-repeat:repeat-y;transition:height .45s ease;pointer-events:none}
+.pull-handle{position:absolute;left:50%;width:46px;height:58px;margin:0 0 0 -23px;padding:0;border:0;background:transparent;top:calc((1 - var(--open)) * (100% - 54px));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:top .45s ease;display:flex;flex-direction:column;align-items:center}
+.pull-handle:active,.pull-cord.is-dragging .pull-handle{cursor:grabbing}
+.pull-cord.is-dragging .pull-handle,.pull-cord.is-dragging .pull-chain{transition:none}
+.pull-ring{width:9px;height:9px;margin-top:2px;border-radius:50%;border:1.6px solid #B08A55;box-sizing:border-box;background:transparent}
+.pull-knob{width:18px;height:30px;margin-top:-1px;border-radius:50% 50% 46% 46% / 38% 38% 62% 62%;background:radial-gradient(circle at 35% 28%, #F3D7A6 0%, #C79A5E 42%, #8E6736 100%);box-shadow:0 3px 6px rgba(34,49,46,.28), inset -2px -2px 3px rgba(70,45,15,.25), inset 1px 1px 2px rgba(255,255,255,.45)}
+.pull-handle:focus-visible{outline:2px solid var(--terra);outline-offset:1px;border-radius:12px}
+.pull-hint{position:absolute;left:calc(100% - 2px);top:34%;writing-mode:vertical-rl;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:rgba(34,49,46,.72);background:rgba(252,251,248,.78);border:1px solid rgba(34,49,46,.12);border-radius:999px;padding:10px 4px;white-space:nowrap;pointer-events:none}
 @media (max-width: 1080px){
   .hero-grid{gap:48px}
   .sim-layout{gap:36px}
@@ -262,7 +284,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   .steps{grid-template-columns:1fr}
   .step,.step + .step{padding:30px 0 26px;border-left:0;border-bottom:1px solid rgba(243,238,230,.18)}
   .stage{min-height:0;padding:52px 28px 0}
-  .window{margin-bottom:56px}
+  .window-unit{margin-bottom:56px}
+  .stage[data-type="rolo"]{justify-content:flex-start}
+  .stage[data-type="rolo"] .window-unit{width:calc(100% - 64px)}
   .map,.map iframe{min-height:360px}
 }
 @media (max-width: 599px){
@@ -283,6 +307,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   .contact-row{grid-template-columns:1fr;gap:4px}
   .stage{padding:50px 16px 0}
   .window{border-width:10px}
+  .stage[data-type="rolo"] .window-unit{width:calc(100% - 58px)}
+  .pull-cord{margin-left:2px}
+  .pull-hint{font-size:10px;letter-spacing:.12em;padding:8px 3px}
   .section-head{margin-bottom:34px}
   .plant{display:none}
 }
@@ -371,6 +398,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
         <div class="stage" id="stage" data-type="zebra" style="--warm:.55">
           <span class="stage-label" id="stageLabel">Zebra zavese</span>
           <div class="plant" aria-hidden="true"><i></i><i></i><i></i><span class="pot"></span></div>
+          <div class="window-unit" id="windowUnit">
           <div class="window" id="window" role="img" aria-label="Prikaz prozora sa izabranom zavesom">
             <div class="glass">
               <div class="outside">
@@ -385,7 +413,18 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
               <div class="mullion-v"></div>
               <div class="mullion-h"></div>
               <div class="rail"></div>
+              <div class="rolo-roll" id="roloRoll" aria-hidden="true"></div>
             </div>
+          </div>
+          <div class="pull-cord" id="pullCord" style="--open:.45">
+            <span class="pull-clutch" aria-hidden="true"></span>
+            <span class="pull-chain" id="pullChain" aria-hidden="true"></span>
+            <button type="button" class="pull-handle" id="pullHandle" aria-label="Kanap rolo zavese. Prevucite nagore da podignete, nadole da spustite, ili koristite strelice.">
+              <span class="pull-ring" aria-hidden="true"></span>
+              <span class="pull-knob" aria-hidden="true"></span>
+            </button>
+            <span class="pull-hint" aria-hidden="true">Povuci kanap ↕</span>
+          </div>
           </div>
         </div>
 
@@ -721,6 +760,14 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     stage.dataset.type = state.type;
     document.getElementById('stageLabel').textContent = names[state.type];
     document.getElementById('toneName').textContent = tone.name;
+    range.value = String(state.open);
+    var pullCord = document.getElementById('pullCord');
+    if (pullCord) {
+      pullCord.style.setProperty('--open', o.toFixed(3));
+      pullCord.style.setProperty('--bead', (-(state.open * 0.9)).toFixed(1) + 'px');
+    }
+    var roll = document.getElementById('roloRoll');
+    if (roll) roll.style.setProperty('--roll', o.toFixed(3));
 
     var shade = 0;
     if (state.type === 'zebra') {
@@ -785,6 +832,58 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   range.addEventListener('input', function(){ state.open = Number(range.value); render(); });
   buildBlind();
   render();
+
+
+  /* Rolo pull cord */
+  (function(){
+    var cord = document.getElementById('pullCord');
+    var handle = document.getElementById('pullHandle');
+    var dragging = false, moved = false, startY = 0, startOpen = 0;
+    function travel(){
+      return Math.max(60, cord.clientHeight - 54);
+    }
+    function setOpen(v, instant){
+      state.open = Math.max(0, Math.min(100, Math.round(v)));
+      if (instant) cord.classList.add('is-dragging');
+      render();
+    }
+    handle.addEventListener('pointerdown', function(e){
+      if (state.type !== 'rolo') return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true; moved = false;
+      startY = e.clientY; startOpen = state.open;
+      try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+      cord.classList.add('is-dragging');
+      e.preventDefault();
+    });
+    handle.addEventListener('pointermove', function(e){
+      if (!dragging) return;
+      var dy = e.clientY - startY;
+      if (Math.abs(dy) > 5) moved = true;
+      if (!moved) return;
+      setOpen(startOpen + (-dy / travel()) * 100, true);
+      e.preventDefault();
+    });
+    function finish(e, allowTap){
+      if (!dragging) return;
+      dragging = false;
+      cord.classList.remove('is-dragging');
+      try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (allowTap && !moved) {
+        setOpen(state.open < 50 ? 75 : 15, false);
+      }
+    }
+    handle.addEventListener('pointerup', function(e){ finish(e, true); });
+    handle.addEventListener('pointercancel', function(e){ finish(e, false); });
+    handle.addEventListener('keydown', function(e){
+      if (state.type !== 'rolo') return;
+      var step = e.shiftKey ? 20 : 8;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { setOpen(state.open + step, false); e.preventDefault(); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { setOpen(state.open - step, false); e.preventDefault(); }
+      else if (e.key === 'Home') { setOpen(0, false); e.preventDefault(); }
+      else if (e.key === 'End') { setOpen(100, false); e.preventDefault(); }
+    });
+  })();
 
   /* Inquiry form */
   var product = 'Zebra zavese';
